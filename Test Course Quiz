@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Missouri Real Estate Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      background: #f9f9f9;
+    }
+    h1 {
+      color: #004080;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin: 0 0 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #004080;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Missouri Real Estate Practice Quiz</h1>
+
+  <form id="quizForm">
+    <!-- Questions -->
+  </form>
+
+  <button onclick="submitQuiz()">Submit</button>
+  <div class="result" id="result"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Which of the following is considered real property?",
+        options: ["A) A tenant's refrigerator", "B) A backyard swing set", "C) A chandelier permanently affixed to the ceiling", "D) A portable microwave"],
+        answer: 2
+      },
+      {
+        q: "2. What is the primary purpose of the Missouri Real Estate Commission (MREC)?",
+        options: ["A) To help buyers negotiate better deals", "B) To protect the public through regulation of licensees", "C) To fund local real estate schools", "D) To enforce building codes"],
+        answer: 1
+      },
+      {
+        q: "3. An agent owes fiduciary duties to which party in a transaction?",
+        options: ["A) The customer", "B) The lender", "C) The client", "D) The appraiser"],
+        answer: 2
+      },
+      {
+        q: "4. Which of the following is not one of the fiduciary duties?",
+        options: ["A) Loyalty", "B) Accounting", "C) Profit sharing", "D) Obedience"],
+        answer: 2
+      },
+      {
+        q: "5. What type of listing allows a seller to employ multiple brokers but only pay the one who brings a buyer?",
+        options: ["A) Exclusive right-to-sell listing", "B) Open listing", "C) Net listing", "D) Exclusive agency listing"],
+        answer: 1
+      },
+      {
+        q: "6. What is the legal right to use another person’s land for a specific purpose called?",
+        options: ["A) Encroachment", "B) Easement", "C) Fixture", "D) License"],
+        answer: 1
+      },
+      {
+        q: "7. Which law prohibits discrimination in housing based on race, color, religion, sex, or national origin?",
+        options: ["A) Sherman Antitrust Act", "B) RESPA", "C) Fair Housing Act of 1968", "D) ADA"],
+        answer: 2
+      },
+      {
+        q: "8. A buyer gives a seller a written offer, and the seller changes the price and signs it. What has the seller done?",
+        options: ["A) Accepted the offer", "B) Rejected the offer", "C) Made a counteroffer", "D) Voided the contract"],
+        answer: 2
+      },
+      {
+        q: "9. In Missouri, how many hours of continuing education must a licensee complete every two years?",
+        options: ["A) 6 hours", "B) 12 hours", "C) 24 hours", "D) 30 hours"],
+        answer: 1
+      },
+      {
+        q: "10. If a licensee violates Missouri license law, what can the MREC do?",
+        options: ["A) Sentence them to jail", "B) Fine them up to $25,000", "C) Suspend or revoke their license", "D) Force them to refund commission"],
+        answer: 2
+      }
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML = `<h3>${q.q}</h3>` +
+        q.options.map((opt, i) =>
+          `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label><br>`
+        ).join('');
+      form.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          score++;
+        }
+      });
+      const result = document.getElementById("result");
+      result.textContent = `You scored ${score} out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
+
